@@ -26,9 +26,14 @@ import com.zirakusa.sms.ui.SmsApp
 import com.zirakusa.sms.ui.SmsState
 import com.zirakusa.sms.ui.theme.SmsColors
 import com.zirakusa.sms.ui.theme.SmsTheme
+import android.content.Context
+import com.zirakusa.familia.Languages
 
 /** Creates the state, asks for permissions, offers to be the default SMS app, and opens conversations from other apps and notifications. */
 class MainActivity : ComponentActivity() {
+    /** Ajustes › Idioma (family module, as in Stone). */
+    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(Languages.wrap(newBase))
+
     private lateinit var state: SmsState
     private lateinit var book: AndroidBook
     private val allow = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { state.load() }
