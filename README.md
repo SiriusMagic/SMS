@@ -14,16 +14,16 @@ Brújula, Nivel, Reloj, Calendario, Inicio, QR, Clima, Redes, Contactos, Cámara
 - **Notificaciones** de mensajes nuevos con **Responder** desde la notificación; texto visible u oculto (Ajustes).
 - Funciona **sin ser la app de mensajes predeterminada** (Android guarda los SMS). Si la haces predeterminada (Ajustes),
   guarda también lo que llega y lo que envías. **MMS (fotos) aún no**: llegan con la 0.2.0.
-- **Ajustes:** app predeterminada, texto en las notificaciones, códigos ocultos para la IA, **Modo MCP**, Temas, privacidad
+- **Ajustes:** app predeterminada, texto en las notificaciones, códigos ocultos para la IA, **Conexión IPC con Gateway Hub**, Temas, privacidad
   y versión.
-- **Modo MCP:** `sms_threads`, `sms_messages`, `sms_search`, `sms_unread` y, con token de lectura y escritura,
+- **Herramientas para Arka (IPC firmado):** `sms_threads`, `sms_messages`, `sms_search`, `sms_unread` y, con acceso de escritura,
   `sms_send_request`: una notificación «Claude propone enviar a Ana Pérez» con **Enviar** y **Editar**; nada sale hasta que
   tocas. Los códigos de verificación salen siempre como `••••••` (y buscarlos no encuentra nada), para que un token
   filtrado nunca abra tus cuentas. Tokens `sms_…`; módulo `sms_` para Gateway Hub.
 - **Resumen para Inicio:** «Mensajes sin leer» (códigos ocultos) en la pantalla «Hoy».
-- Sin anuncios ni estadísticas; internet solo para el Modo MCP (apagado de fábrica).
+- Sin anuncios ni estadísticas; sin permiso de internet.
 
-APK: [`android/SMS-0.1.0.apk`](android/SMS-0.1.0.apk) (`com.zirakusa.sms`, firmado como el resto de la familia y Gateway Hub).
+APK: [`android/SMS-0.6.0.apk`](android/SMS-0.6.0.apk) (`com.zirakusa.sms`, firmado como el resto de la familia y Gateway Hub).
 
 ## Compilar y probar
 
