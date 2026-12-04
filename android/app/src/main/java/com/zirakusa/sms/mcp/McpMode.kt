@@ -1,15 +1,11 @@
 package com.zirakusa.sms.mcp
 
 import android.content.Context
-import android.os.Handler
-import android.os.Looper
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.content.edit
 import com.zirakusa.sms.BuildConfig
-import com.zirakusa.sms.data.Settings
-import com.zirakusa.sms.data.SharedValues
 
 /**
  * The Modo MCP, run by Arka (same developer, through [HubLinkProvider]): «connect» turns the public link on (the relay,
