@@ -4,7 +4,7 @@ Mensajes de texto para Android en negro con acento azul. Parte de la familia de 
 Brújula, Nivel, Reloj, Calendario, Inicio, QR, Clima, Redes, Contactos, Cámara y Teléfono. Por MCP tu IA lee tus mensajes
 **sin códigos de verificación** y puede **proponerte** un mensaje; **nunca envía sola**.
 
-## Estado (0.1.0)
+## Estado (0.6.0)
 
 - **Conversaciones:** búsqueda, no leídos en negrita con su número, nombre del contacto (099… y +593… son lo mismo).
 - **Conversación:** burbujas (las tuyas a la derecha), «No enviado» en rojo, **«Copiar código»** en los códigos de
