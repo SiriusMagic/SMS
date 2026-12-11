@@ -1,0 +1,12 @@
+SMS is a black, blue-accented text messaging app for Android.
+
+What it does:
+• Conversations with search and unread ones in bold.
+• Bubbles, "Copy code" on verification codes, and a counter of characters and SMS parts.
+• New message by number, or from Contacts, Teléfono and sms: links.
+• Notifications with Reply, with the text shown or hidden.
+• Works without being the default messaging app.
+
+No internet permission, no ads and no analytics. Android keeps the messages; the app makes no copies.
+
+Optional connection to Arka through signed Android IPC, off by default. An AI never sends: it can only suggest a message with Send and Edit, and verification codes never reach it.

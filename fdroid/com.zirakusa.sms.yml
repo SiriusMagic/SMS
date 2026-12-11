@@ -1,0 +1,29 @@
+# BORRADOR de la receta para fdroiddata (metadata/com.zirakusa.sms.yml). No se ha enviado nada a F-Droid.
+# Antes de enviar: licencia, etiqueta v0.6.0 en el repo y `fdroid lint` / `fdroid build -v -l com.zirakusa.sms`.
+Categories:
+  - Phone & SMS
+License: PENDIENTE  # el repo aún no tiene archivo LICENSE: F-Droid no lo acepta sin licencia libre
+AuthorName: SiriusMagic
+SourceCode: https://github.com/SiriusMagic/SMS
+IssueTracker: https://github.com/SiriusMagic/SMS/issues
+Changelog: https://github.com/SiriusMagic/SMS/blob/HEAD/CHANGELOG.md
+
+AutoName: SMS
+
+RepoType: git
+Repo: https://github.com/SiriusMagic/SMS.git
+
+Builds:
+  - versionName: 0.6.0
+    versionCode: 8
+    commit: v0.6.0
+    subdir: android/app
+    gradle:
+      - yes
+    rm:
+      - android/*.apk
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags ^v[0-9.]+$
+CurrentVersion: 0.6.0
+CurrentVersionCode: 8

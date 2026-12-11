@@ -1,0 +1,1 @@
+Conexión IPC firmada con Arka: sin Modo MCP, relay ni tokens. Ya no pide permiso de internet.

@@ -1,0 +1,12 @@
+SMS es una app de mensajes de texto para Android en negro con acento azul.
+
+Qué hace:
+• Conversaciones con búsqueda y no leídos en negrita.
+• Burbujas, «Copiar código» en los códigos de verificación y contador de caracteres y partes del SMS.
+• Nuevo mensaje por número, o desde Contactos, Teléfono y enlaces sms:.
+• Notificaciones con Responder, con el texto visible u oculto.
+• Funciona sin ser la app de mensajes predeterminada.
+
+Sin permiso de internet, sin anuncios ni estadísticas. Android guarda los SMS; la app no hace copias.
+
+Conexión opcional con Arka por IPC firmado de Android, apagada de fábrica. Una IA nunca envía: solo puede proponerte un mensaje con Enviar y Editar, y los códigos de verificación nunca le llegan.
