@@ -14,9 +14,9 @@ RepoType: git
 Repo: https://github.com/SiriusMagic/SMS.git
 
 Builds:
-  - versionName: 0.6.0
+  - versionName: '0.6.0'
     versionCode: 8
-    commit: v0.6.0
+    commit: v0.6.0  # al enviar: el hash completo del commit de esta etiqueta (F-Droid ya no usa nombres de etiqueta)
     subdir: android/app
     gradle:
       - yes
@@ -25,5 +25,5 @@ Builds:
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags ^v[0-9.]+$
-CurrentVersion: 0.6.0
+CurrentVersion: '0.6.0'
 CurrentVersionCode: 8

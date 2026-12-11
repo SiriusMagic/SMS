@@ -19,6 +19,18 @@ Paquete `com.zirakusa.sms` · versión 0.6.0 (8).
   exige la firma de la familia) y al revés. Para que sean la misma app habría que usar compilaciones reproducibles
   con una clave de publicación propia (no la de depuración).
 
+## Reglas de F-Droid revisadas (11 dic 2026, f-droid.org/docs)
+- **3 meses de desarrollo público:** F-Droid pide al menos 3 meses de desarrollo a la vista antes de incluir una app,
+  salvo que ya tenga usuarios probados o que el autor ya mantenga otras apps en F-Droid. Este repo existe desde el
+  22 nov 2026: cumple los 3 meses el **22 feb 2027**. Una vez que una app de la familia esté dentro, las demás pueden pedir la excepción.
+- **Bloque de dependencias:** el APK ya no lleva el bloque cifrado de dependencias de Google Play
+  (`dependenciesInfo` apagado en `app/build.gradle.kts`); el escáner de F-Droid lo rechaza.
+- **Receta:** formato actual de fdroiddata (AntiFeatures con motivo en inglés, versiones entre comillas). Al enviar,
+  `commit:` lleva el hash completo del commit de la etiqueta, no el nombre de la etiqueta.
+- **ID de la app:** `com.zirakusa.*` debe corresponder a un dominio tuyo o libre; F-Droid rechaza un ID que use el
+  dominio de otra persona.
+- **Sin rastreadores, anuncios ni bibliotecas cerradas:** revisado, no hay.
+
 ## Antifunciones (avisos que F-Droid mostrará)
 - Ninguna.
 
