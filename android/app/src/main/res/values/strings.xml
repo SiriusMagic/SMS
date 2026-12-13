@@ -27,7 +27,7 @@
     <string name="allow">Permitir</string>
     <string name="no_app">No hay una app para esto</string>
     <string name="not_default">SMS no es tu app de mensajes principal: lees y envías igual. Toca para hacerla predeterminada.</string>
-    <string name="no_messages">No hay mensajes.</string>
+    <string name="no_messages">Aún no hay mensajes</string>
     <string name="you">Tú:</string>
     <string name="new_message">Nuevo mensaje</string>
     <string name="call">Llamar</string>
@@ -66,4 +66,13 @@
     <string name="allow_restricted">Si no quieres cambiar de app de mensajes: abre los ajustes de SMS, toca ⋮ › «Permitir ajustes restringidos» y luego Permisos › SMS › Permitir.</string>
     <string name="open_settings">Abrir ajustes de SMS</string>
     <string name="mcp_no_arka">Instala Arka para activar el Modo MCP.</string>
+    <string name="no_messages_hint">Los SMS que recibas y envíes aparecerán aquí. Escribe el primero con «Nuevo mensaje».</string>
+    <string name="nothing_found_hint">Prueba con otra palabra o con parte del número.</string>
+    <string name="clear_search">Borrar búsqueda</string>
+    <string name="load_failed">No se pudieron leer los mensajes del teléfono. Inténtalo otra vez en un momento.</string>
+    <string name="new_conversation">Conversación nueva</string>
+    <string name="new_conversation_hint">Escribe abajo el primer mensaje.</string>
+    <string name="to_not_a_number">Solo números, espacios y el signo +.</string>
+    <string name="to_too_short">Escribe al menos 3 dígitos.</string>
+    <string name="to_too_long">Demasiados dígitos: un número tiene 15 como máximo.</string>
 </resources>

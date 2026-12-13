@@ -52,7 +52,7 @@ class MainActivity : ComponentActivity() {
         App.onChanged = { state.load() }
         McpMode.load(this)
         val actions = AppActions(allow = ::ask, makeDefault = ::makeDefault, settings = ::settings, call = { open(Intent(Intent.ACTION_DIAL, "tel:${android.net.Uri.encode(it)}".toUri())) },
-            copy = { copy("SMS", it) }, openArka = ::openArka)
+            copy = { copy("SMS", it) }, openArka = ::openArka, close = ::finish)
         state.load()
         if (!state.allowed) ask()
         handle(intent)

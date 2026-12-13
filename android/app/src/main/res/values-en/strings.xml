@@ -26,7 +26,7 @@
     <string name="allow">Allow</string>
     <string name="no_app">No app for this</string>
     <string name="not_default">SMS isn\'t your main messages app: you can still read and send. Tap to make it the default.</string>
-    <string name="no_messages">No messages.</string>
+    <string name="no_messages">No messages yet</string>
     <string name="you">You:</string>
     <string name="new_message">New message</string>
     <string name="call">Call</string>
@@ -65,4 +65,13 @@
     <string name="allow_restricted">If you do not want to change your messages app: open SMS settings, tap ⋮ › «Allow restricted settings», then Permissions › SMS › Allow.</string>
     <string name="open_settings">Open SMS settings</string>
     <string name="mcp_no_arka">Install Arka to turn MCP mode on.</string>
+    <string name="no_messages_hint">The texts you receive and send will show here. Write the first one with «New message».</string>
+    <string name="nothing_found_hint">Try another word or part of the number.</string>
+    <string name="clear_search">Clear search</string>
+    <string name="load_failed">Couldn\'t read the phone\'s messages. Try again in a moment.</string>
+    <string name="new_conversation">New conversation</string>
+    <string name="new_conversation_hint">Write the first message below.</string>
+    <string name="to_not_a_number">Only digits, spaces and the + sign.</string>
+    <string name="to_too_short">Type at least 3 digits.</string>
+    <string name="to_too_long">Too many digits: a number has 15 at most.</string>
 </resources>

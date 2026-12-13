@@ -19,7 +19,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** Conversations, one conversation (with a code to copy and the SMS counter), new message, Ajustes and the permission card. */
+/** Conversations, one conversation (with a code to copy and the SMS counter), new message, Ajustes, the permission card and the empty and error states. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = "es-w411dp-h891dp-xhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -51,5 +51,13 @@ class ScreenshotsTest {
         state.roleDeclined = true
         compose.onNodeWithText("Abrir ajustes de SMS").assertExists()
         shot("permission-restricted")
+        // «Estados y errores»: the number's error under «Para», and no messages at all (with «Nuevo mensaje»).
+        state.page = Page.NEW; state.to = "099abc"
+        compose.onNodeWithText("Solo números, espacios y el signo +.").assertExists()
+        shot("new-error")
+        book.allowed = true; book.items.clear(); state.back()
+        compose.onNodeWithText("Aún no hay mensajes").assertExists()
+        compose.onNodeWithText("Nuevo mensaje").assertExists()
+        shot("empty")
     }
 }

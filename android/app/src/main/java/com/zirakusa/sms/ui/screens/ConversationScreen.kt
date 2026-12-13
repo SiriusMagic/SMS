@@ -25,6 +25,7 @@ import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.Send
 import androidx.compose.material.icons.outlined.Call
 import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.Sms
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -37,6 +38,9 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.zirakusa.familia.ui.FamiliaEmptyState
+import com.zirakusa.familia.ui.FamiliaErrorState
+import com.zirakusa.familia.ui.FamiliaFieldError
 import com.zirakusa.sms.R
 import com.zirakusa.sms.data.Box as MailBox
 import com.zirakusa.sms.data.Message
@@ -57,10 +61,15 @@ import com.zirakusa.sms.ui.theme.SmsColors
     val list = state.conversation
     val scroll = rememberLazyListState()
     LaunchedEffect(list.size) { if (list.isNotEmpty()) scroll.scrollToItem(list.lastIndex) }
-    LazyColumn(Modifier.weight(1f), state = scroll, contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        items(list, key = { it.id }) { Bubble(it, actions) }
+    when {
+        state.failed -> FamiliaErrorState(state::back, Modifier.weight(1f), message = stringResource(R.string.load_failed), onRetry = state::load)
+        // A new conversation: say what to do instead of an empty space.
+        list.isEmpty() -> FamiliaEmptyState(Icons.Outlined.Sms, stringResource(R.string.new_conversation), stringResource(R.string.new_conversation_hint), Modifier.weight(1f))
+        else -> LazyColumn(Modifier.weight(1f), state = scroll, contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            items(list, key = { it.id }) { Bubble(it, actions) }
+        }
     }
-    if (state.failedToSend) Text(stringResource(R.string.send_failed), Modifier.padding(horizontal = 16.dp), color = SmsColors.Danger, fontSize = 13.sp)
+    FamiliaFieldError(if (state.failedToSend) stringResource(R.string.send_failed) else null, Modifier.padding(horizontal = 16.dp))
     Row(Modifier.fillMaxWidth().padding(10.dp), verticalAlignment = Alignment.Bottom) {
         val (parts, left) = state.parts
         OutlinedTextField(state.draft, { state.draft = it.take(1600) }, Modifier.weight(1f), shape = RoundedCornerShape(24.dp), maxLines = 5,

@@ -1,3 +1,14 @@
+## Sin publicar
+
+- **Sin mensajes:** la lista vacía explica qué va ahí y trae el botón «Nuevo mensaje» (antes, un texto gris suelto).
+- **Búsqueda sin resultados:** «Nada coincide» con una pista y el botón «Borrar búsqueda».
+- **Conversación nueva:** en vez de un espacio vacío, dice que escribas abajo el primer mensaje.
+- **Error al leer los mensajes:** si Android no deja leer los SMS (fallo que no es de permiso), se ve «Algo salió mal»
+  con «Reintentar» y «Volver», en lugar de cerrarse la app.
+- **Nuevo mensaje › Para:** el error aparece bajo el número (letras o signos, más de 15 dígitos, o menos de 3 al tocar
+  «Siguiente»); «Siguiente» se ve en cuanto escribes y el teclado tiene «Ir».
+- «No se pudo enviar» usa el aviso de error compartido de la familia (lo lee TalkBack).
+
 # SMS 0.6.0: conexión IPC con Gateway Hub
 
 - **Sin Modo MCP, relay ni tokens:** las herramientas de SMS solo llegan a **Arka (Gateway Hub)** por IPC nativo de
