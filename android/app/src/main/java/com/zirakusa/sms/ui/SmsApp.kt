@@ -15,6 +15,8 @@ class AppActions(
     val call: (String) -> Unit = {},
     val copy: (String) -> Unit = {},
     val openArka: () -> Unit = {},
+    /** «Volver» on an error of the first screen: leaves the app. */
+    val close: () -> Unit = {},
 )
 
 @Composable fun SmsApp(state: SmsState, actions: AppActions = AppActions()) = when (state.page) {

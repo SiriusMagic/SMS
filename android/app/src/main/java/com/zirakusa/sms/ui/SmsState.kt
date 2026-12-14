@@ -22,6 +22,8 @@ class SmsState(kv: KeyValues, private val book: SmsBook, private val isDefault: 
     var page by mutableStateOf(Page.THREADS)
     var messages by mutableStateOf(emptyList<Message>()); private set
     var allowed by mutableStateOf(true); private set
+    /** Android's message store couldn't be read (not a permission matter): the screens show the error with «Reintentar». */
+    var failed by mutableStateOf(false); private set
     /** The user said no to «SMS como app de mensajes»: the screen shows the way through Android's settings. */
     var roleDeclined by mutableStateOf(false)
     var defaultApp by mutableStateOf(false); private set
@@ -30,6 +32,8 @@ class SmsState(kv: KeyValues, private val book: SmsBook, private val isDefault: 
     var address by mutableStateOf(""); private set
     var draft by mutableStateOf("")
     var to by mutableStateOf("")
+    /** «Siguiente» was tried: from then on a number too short shows its error under the field. */
+    var toTried by mutableStateOf(false); private set
     var failedToSend by mutableStateOf(false); private set
 
     var preview by mutableStateOf(settings.preview); private set
@@ -43,10 +47,14 @@ class SmsState(kv: KeyValues, private val book: SmsBook, private val isDefault: 
     val title get() = book.name(address).ifBlank { address }
     val unread get() = messages.count { !it.read && !it.mine }
     val parts get() = Sms.parts(draft)
+    /** The error of «Para», if any (see [Numbers.problem]). */
+    val toProblem get() = Numbers.problem(to, toTried)
 
     fun load() {
         defaultApp = isDefault()
-        try { messages = book.messages(); allowed = true } catch (_: NoAccess) { messages = emptyList(); allowed = false }
+        try { messages = book.messages(); allowed = true; failed = false }
+        catch (_: NoAccess) { messages = emptyList(); allowed = false; failed = false }
+        catch (_: RuntimeException) { messages = emptyList(); allowed = true; failed = true }
     }
 
     fun open(number: String, text: String? = null) {
@@ -57,7 +65,10 @@ class SmsState(kv: KeyValues, private val book: SmsBook, private val isDefault: 
     }
 
     /** «Nuevo mensaje» › a number typed. */
-    fun startNew() { if (Numbers.valid(to)) { open(Numbers.clean(to)); to = "" } }
+    fun startNew() {
+        toTried = true
+        if (Numbers.valid(to) && Numbers.problem(to, tried = true) == null) { open(Numbers.clean(to)); to = ""; toTried = false }
+    }
 
     fun send(): Boolean {
         val text = draft.trim()
@@ -69,7 +80,7 @@ class SmsState(kv: KeyValues, private val book: SmsBook, private val isDefault: 
         return ok
     }
 
-    fun back() { page = when (page) { else -> Page.THREADS }; if (page == Page.THREADS) load() }
+    fun back() { page = when (page) { else -> Page.THREADS }; toTried = false; if (page == Page.THREADS) load() }
 
     fun changePreview(on: Boolean) { preview = on; settings.preview = on }
     fun changeTheme(m: ThemeMode) { themeMode = m; settings.theme = m.name }

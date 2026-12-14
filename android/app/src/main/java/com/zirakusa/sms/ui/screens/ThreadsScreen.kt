@@ -20,6 +20,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.SearchOff
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Sms
 import androidx.compose.material3.Icon
@@ -35,6 +36,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.zirakusa.familia.ui.FamiliaEmptyState
+import com.zirakusa.familia.ui.FamiliaErrorState
 import com.zirakusa.sms.R
 import com.zirakusa.sms.data.Thread
 import com.zirakusa.sms.ui.AppActions
@@ -65,6 +68,8 @@ import java.time.format.FormatStyle
                     color = SmsColors.AccentText, fontSize = 15.sp)
             }
         } }
+        // The store couldn't be read: say so, with «Reintentar» and a way out (no blank list).
+        if (state.failed) return@Column FamiliaErrorState(actions.close, message = stringResource(R.string.load_failed), onRetry = state::load)
         OutlinedTextField(state.query, { state.query = it.take(100) }, Modifier.fillMaxWidth(), singleLine = true, shape = CircleShape,
             leadingIcon = { Icon(Icons.Outlined.Search, null) }, placeholder = { Text(stringResource(R.string.search)) })
         if (!state.defaultApp) Text(stringResource(R.string.not_default), Modifier.fillMaxWidth().padding(top = 10.dp).clip(RoundedCornerShape(16.dp))
@@ -72,16 +77,18 @@ import java.time.format.FormatStyle
         LazyColumn(contentPadding = PaddingValues(top = 8.dp, bottom = 100.dp)) {
             if (state.query.isNotBlank()) {
                 val found = state.found
-                if (found.isEmpty()) item { Text(stringResource(R.string.nothing_found), Modifier.padding(16.dp), color = SmsColors.Muted) }
+                if (found.isEmpty()) item { FamiliaEmptyState(Icons.Outlined.SearchOff, stringResource(R.string.nothing_found), stringResource(R.string.nothing_found_hint),
+                    actionLabel = stringResource(R.string.clear_search), onAction = { state.query = "" }) }
                 items(found, key = { it.id }) { m -> Line(m.address, m.body, m.at, 0) { state.open(m.address) } }
             } else {
                 val threads = state.threads
-                if (threads.isEmpty()) item { Text(stringResource(R.string.no_messages), Modifier.padding(16.dp), color = SmsColors.Muted) }
+                if (threads.isEmpty()) item { FamiliaEmptyState(Icons.Outlined.Sms, stringResource(R.string.no_messages), stringResource(R.string.no_messages_hint),
+                    actionLabel = stringResource(R.string.new_message), onAction = { state.page = Page.NEW }) }
                 items(threads, key = { it.id }) { t: Thread -> Line(t.title, (if (t.last.mine) stringResource(R.string.you) + " " else "") + t.last.body, t.last.at, t.unread) { state.open(t.address) } }
             }
         }
     }
-    if (state.allowed) Box(Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(20.dp).size(60.dp).clip(RoundedCornerShape(20.dp)).background(SmsColors.Accent)
+    if (state.allowed && !state.failed) Box(Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(20.dp).size(60.dp).clip(RoundedCornerShape(20.dp)).background(SmsColors.Accent)
         .clickable(onClickLabel = stringResource(R.string.new_message)) { state.page = Page.NEW }, contentAlignment = Alignment.Center) {
         Icon(Icons.Outlined.Edit, stringResource(R.string.new_message), tint = SmsColors.OnAccent)
     }

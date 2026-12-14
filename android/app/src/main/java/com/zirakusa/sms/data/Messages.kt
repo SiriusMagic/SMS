@@ -76,4 +76,23 @@ object Numbers {
     fun clean(number: String) = number.trim().let { t -> (if (t.startsWith("+")) "+" else "") + t.filter { it.isDigit() } }
     /** A number someone can write to: at least 3 digits (short codes like 611 too). */
     fun valid(number: String) = clean(number).count { it.isDigit() } in 3..15
+
+    /**
+     * What is wrong with a number typed in «Para», to show under the field (null: nothing, or nothing yet). Letters or
+     * signs and more than 15 digits show at once; too few digits only once the person tried to go on ([tried]).
+     */
+    fun problem(number: String, tried: Boolean = false): NumberProblem? {
+        val t = number.trim()
+        if (t.isEmpty()) return if (tried) NumberProblem.TOO_SHORT else null
+        if (t.any { !it.isDigit() && it !in " +-()." }) return NumberProblem.NOT_A_NUMBER
+        val digits = t.count { it.isDigit() }
+        return when {
+            digits > 15 -> NumberProblem.TOO_LONG
+            digits < 3 && tried -> NumberProblem.TOO_SHORT
+            else -> null
+        }
+    }
 }
+
+/** Why a typed number can't be written to (see [Numbers.problem]). */
+enum class NumberProblem { NOT_A_NUMBER, TOO_SHORT, TOO_LONG }

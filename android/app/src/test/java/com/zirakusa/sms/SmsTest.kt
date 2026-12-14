@@ -2,8 +2,11 @@ package com.zirakusa.sms
 
 import com.zirakusa.sms.data.MapValues
 import com.zirakusa.sms.data.MemoryBook
+import com.zirakusa.sms.data.Message
+import com.zirakusa.sms.data.NumberProblem
 import com.zirakusa.sms.data.Numbers
 import com.zirakusa.sms.data.Sms
+import com.zirakusa.sms.data.SmsBook
 import com.zirakusa.sms.ui.Page
 import com.zirakusa.sms.ui.SmsState
 import org.junit.Assert.assertEquals
@@ -62,11 +65,37 @@ class SmsTest {
         s.draft = "Nos vemos"; assertTrue(s.send())
         assertEquals("", s.draft); assertEquals(listOf("0991234567" to "Nos vemos"), b.sent); assertEquals(4, s.conversation.size)
         s.back(); assertEquals(Page.THREADS, s.page)
-        s.to = "12"; s.startNew(); assertEquals(Page.THREADS, s.page)
+        assertNull(s.toProblem)
+        s.to = "12"; assertNull(s.toProblem)                                                 // still typing: no error yet
+        s.startNew(); assertEquals(Page.THREADS, s.page); assertEquals(NumberProblem.TOO_SHORT, s.toProblem)
+        s.to = "099 abc"; s.startNew(); assertEquals(Page.THREADS, s.page); assertEquals(NumberProblem.NOT_A_NUMBER, s.toProblem)
         s.to = "0999999999"; s.startNew(); assertEquals(Page.CONVERSATION, s.page); assertTrue(s.conversation.isEmpty())
         s.open("0987654321", "borrador"); assertEquals("borrador", s.draft)
         assertEquals(listOf("Ana Pérez (2) · Perfecto 🎬", "BANCO · Tu código de verificación es ••••••. No lo compartas."),
             SummaryLines.lines(Inbox.all, MemoryBook(Inbox.all, Inbox.names)::name))
         b.allowed = false; s.load(); assertFalse(s.allowed)
+    }
+
+    @Test fun numberProblems() {
+        assertNull(Numbers.problem("")); assertEquals(NumberProblem.TOO_SHORT, Numbers.problem("", tried = true))
+        assertNull(Numbers.problem("09")); assertEquals(NumberProblem.TOO_SHORT, Numbers.problem("09", tried = true))
+        assertNull(Numbers.problem("611", tried = true))
+        assertNull(Numbers.problem(" +593 (99) 123-4567 ", tried = true))
+        assertEquals(NumberProblem.NOT_A_NUMBER, Numbers.problem("099abc"))                   // shows at once
+        assertEquals(NumberProblem.NOT_A_NUMBER, Numbers.problem("099*12"))
+        assertEquals(NumberProblem.TOO_LONG, Numbers.problem("1234567890123456"))
+        assertNull(Numbers.problem("123456789012345"))
+    }
+
+    /** The store fails (not the permission): the screen shows the error, and «Reintentar» brings the messages back. */
+    @Test fun loadFails() {
+        var broken = true
+        val inner = book
+        val flaky = object : SmsBook by inner {
+            override fun messages(limit: Int): List<Message> { if (broken) throw IllegalStateException("cursor"); return inner.messages(limit) }
+        }
+        val s = SmsState(MapValues(), flaky) { false }
+        s.load(); assertTrue(s.failed); assertTrue(s.allowed); assertTrue(s.messages.isEmpty())
+        broken = false; s.load(); assertFalse(s.failed); assertEquals(3, s.unread)
     }
 }
