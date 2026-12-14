@@ -1,4 +1,4 @@
-## Sin publicar
+# SMS 0.6.1: estados y errores
 
 - **Sin mensajes:** la lista vacía explica qué va ahí y trae el botón «Nuevo mensaje» (antes, un texto gris suelto).
 - **Búsqueda sin resultados:** «Nada coincide» con una pista y el botón «Borrar búsqueda».
